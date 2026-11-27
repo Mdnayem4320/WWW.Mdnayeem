@@ -335,4 +335,21 @@ stg.insertAdjacentHTML('beforeend','<svg class="badge" viewBox="0 0 120 120"><de
 document.querySelectorAll('section.rv').forEach(s=>{const d=document.createElement('div');d.className='sep';d.innerHTML='<i></i>';s.before(d)});
 const W=['CONTENT','WEB DESIGN','DATA','MEDIA','WORDPRESS'],bm=document.createElement('div');bm.className='mq big2';
 bm.innerHTML='<div class="mqt">'+(W.map(x=>'<span>'+x+' ✦</span>').join('')).repeat(2)+'</div>';document.getElementById('skills').before(bm);
-</script></body></html>
+</script><!-- Welcome Voice Audio -->
+<audio id="welcomeAudio" src="joy.mp3" preload="auto"></audio>
+<script>
+  window.addEventListener('load', function() {
+    const audio = document.getElementById('welcomeAudio');
+    audio.volume = 0.85;
+    audio.play().catch(function() {
+      const playOnFirstInteraction = function() {
+        audio.play();
+        document.removeEventListener('click', playOnFirstInteraction);
+        document.removeEventListener('touchstart', playOnFirstInteraction);
+      };
+      document.addEventListener('click', playOnFirstInteraction);
+      document.addEventListener('touchstart', playOnFirstInteraction);
+    });
+  });
+</script>
+</body></html>
